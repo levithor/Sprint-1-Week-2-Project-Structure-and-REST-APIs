@@ -33,6 +33,56 @@ app.get('/api/health', (req, res) => {
     });
 });
 
+const products = [
+    {
+        id: 1,
+        name: 'Laptop',
+        price: 25000,
+        stock: 10,
+        categoryId: 1
+    },
+    {
+        id: 2,
+        name: 'Keyboard',
+        price: 1500,
+        stock: 25,
+        categoryId: 1
+    },
+    {
+        id: 3,
+        name: 'Office Chair',
+        price: 4500,
+        stock: 5,
+        categoryId: 2
+    }
+];
+
+const categories = [
+    {
+        id: 1,
+        name: 'Shoes',
+    }
+];
+
+const sales = [
+    {
+        id: 1,
+        name: 'Shoe sale',
+    }
+];
+
+app.get('/api/products', (req, res) => {
+    res.status(200).json(products);
+});
+
+app.get('/api/categories', (req, res) => {
+    res.status(200).json(categories);
+});
+
+app.get('/api/sales', (req, res) => {
+    res.status(200).json(sales);
+});
+
 // Start the server
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

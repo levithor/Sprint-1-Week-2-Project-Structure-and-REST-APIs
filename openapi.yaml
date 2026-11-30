@@ -2,7 +2,7 @@ openapi: 3.0.3
 
 info:
   title: Retail Management API
-  description: A learning project for REST APIs and OpenAPI.
+  description: This will be my first API.
   version: 1.0.0
 
 servers:
@@ -30,3 +30,87 @@ paths:
                   message:
                     type: string
                     example: Retail API is running
+
+  /products:
+    get:
+      tags:
+        - /products
+      summary: Retrieve all products
+      responses:
+        '200': 
+          description: Products retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+
+  /categories:
+    get:
+      tags:
+        - /categories
+      summary: Retrieve all categories
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Category'
+
+  /sales:
+    get:
+      tags:
+        - /sales
+      summary: Retrieve all sales
+      responses: 
+        '200':
+          description: Sales retrieved successfully
+          content: 
+            application/json:
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Sale'
+
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name: 
+          type: string
+          example: Product name
+        price: 
+          type: number
+          example: 22
+        stock:
+          type: integer
+          example: 5
+        categoryId: 
+          type: integer
+          example: 1
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Category name
+    Sale:
+      type: object
+      properties:
+        id: 
+          type: integer
+          example: 1
+        name: 
+          type: string
+          example: Sale name
