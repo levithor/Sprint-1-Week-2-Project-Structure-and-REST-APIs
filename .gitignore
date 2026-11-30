@@ -26,7 +26,13 @@ $RECYCLE.BIN/
 *.vsix
 
 # Node Modules
-/node_modules
+node_modules/
 
 # Package Lock
-/package_lock.json
+package-lock.json
+
+# Environment
+.env
+
+# Log
+*.log
