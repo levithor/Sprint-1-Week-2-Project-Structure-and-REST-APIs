@@ -1,0 +1,32 @@
+openapi: 3.0.3
+
+info:
+  title: Retail Management API
+  description: A learning project for REST APIs and OpenAPI.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000/api
+    description: Local development server
+
+paths:
+  /health:
+    get:
+      tags:
+        - System
+      summary: Check API health
+      description: Checks whether the API server is running.
+      responses:
+        '200':
+          description: API is running successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  message:
+                    type: string
+                    example: Retail API is running
