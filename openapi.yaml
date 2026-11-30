@@ -1,0 +1,116 @@
+openapi: 3.0.3
+
+info:
+  title: Retail Management API
+  description: This will be my first API.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000/api
+    description: Local development server
+
+paths:
+  /health:
+    get:
+      tags:
+        - System
+      summary: Check API health
+      description: Checks whether the API server is running.
+      responses:
+        '200':
+          description: API is running successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  message:
+                    type: string
+                    example: Retail API is running
+
+  /products:
+    get:
+      tags:
+        - /products
+      summary: Retrieve all products
+      responses:
+        '200': 
+          description: Products retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+
+  /categories:
+    get:
+      tags:
+        - /categories
+      summary: Retrieve all categories
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Category'
+
+  /sales:
+    get:
+      tags:
+        - /sales
+      summary: Retrieve all sales
+      responses: 
+        '200':
+          description: Sales retrieved successfully
+          content: 
+            application/json:
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Sale'
+
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name: 
+          type: string
+          example: Product name
+        price: 
+          type: number
+          example: 22
+        stock:
+          type: integer
+          example: 5
+        categoryId: 
+          type: integer
+          example: 1
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Category name
+    Sale:
+      type: object
+      properties:
+        id: 
+          type: integer
+          example: 1
+        name: 
+          type: string
+          example: Sale name
