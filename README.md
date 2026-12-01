@@ -1,4 +1,4 @@
-Introduction to HTTP and API design. 
+Day 7: Project Structure, Routing, and Swagger. 
 
 # Setup Instructions
 
