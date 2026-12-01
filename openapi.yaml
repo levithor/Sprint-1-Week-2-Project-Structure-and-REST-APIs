@@ -10,27 +10,6 @@ servers:
     description: Local development server
 
 paths:
-  /health:
-    get:
-      tags:
-        - System
-      summary: Check API health
-      description: Checks whether the API server is running.
-      responses:
-        '200':
-          description: API is running successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  status:
-                    type: string
-                    example: ok
-                  message:
-                    type: string
-                    example: Retail API is running
-
   /products:
     get:
       tags:
@@ -45,6 +24,40 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Product'
+
+  /products/{id}:
+    get:
+      tags:
+       - Products
+      summary: Retrieve a singular products
+      description: Returns a single product matching the relevant id
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: Unique identifier
+        schema:
+          type: integer
+          example: 1
+      responses:
+        '200':
+          description: Product retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '404':
+          description: Product does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Product not found
 
   /categories:
     get:
