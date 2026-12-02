@@ -2,10 +2,10 @@ collection:
   get:
     tags:
       - Products
-    summary: Retrieve all products
+    summary: Retrieve products available for sale
     responses:
       '200':
-        description: Products retrieved successfully
+        description: Products available for sale retrieved successfully
         content:
           application/json:
             schema:
@@ -55,7 +55,7 @@ byId:
   get:
     tags:
       - Products
-    summary: Retrieve a product by ID
+    summary: Retrieve a product available for sale by ID
     parameters:
       - $ref: '../components/parameters.yaml#/ResourceId'
     responses:
@@ -66,7 +66,7 @@ byId:
             schema:
               $ref: '../components/schemas.yaml#/Product'
       '404':
-        description: Product not found
+        description: Product not found or not available for sale
         content:
           application/json:
             schema:

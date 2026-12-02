@@ -1,4 +1,4 @@
-Introduction to HTTP and API design. 
+Day 8: CRUD, Validation, and Error Handling.
 
 # Setup Instructions
 

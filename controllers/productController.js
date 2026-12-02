@@ -6,15 +6,15 @@ const {
 } = require('../validators/productValidator');
 
 function getAllProducts(req, res) {
-    const products = productService.getAllProducts();
+    const products = productService.getProductsForSale();
     return res.status(200).json(products);
 }
 
 function getProductById(req, res, next) {
     const id = Number(req.params.id);
-    const product = productService.getProductById(id);
+    const product = productService.getProductForSaleById(id);
     if (!product) {
-        return next(createHttpError(404, 'Product not found.'));
+        return next(createHttpError(404, 'Product not found or not available for sale.'));
     }
 
     return res.status(200).json(product);

@@ -4,8 +4,17 @@ function getAllProducts() {
     return products;
 }
 
+function getProductsForSale() {
+    return products.filter(product => product.isForSale === true);
+}
+
 function getProductById(id) {
     return products.find(product => product.id === id);
+}
+
+function getProductForSaleById(id) {
+    const product = getProductById(id);
+    return product && product.isForSale === true ? product : undefined;
 }
 
 function createProduct(productData) {
@@ -51,7 +60,9 @@ function deleteProductById(id) {
 
 module.exports = {
     getAllProducts,
+    getProductsForSale,
     getProductById,
+    getProductForSaleById,
     createProduct,
     updateProductById,
     setProductAvailability,

@@ -17,7 +17,7 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/sales', saleRoutes);
 
 app.get('/openapi.yaml', (req, res) => {
-    return res.sendFile(path.join(__dirname, 'openapi.yaml'));
+    return res.sendFile(path.join(__dirname, 'openapi.yaml')); // Define OG file
 });
 app.use('/openapi', express.static(path.join(__dirname, 'openapi')));
 

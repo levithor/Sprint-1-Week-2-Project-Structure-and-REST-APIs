@@ -36,6 +36,7 @@ function isValidProductAvailabilityData(data) {
     return isValidProductData(data)
         && Object.keys(data).length === 1
         && Object.hasOwn(data, 'isForSale')}
+// Validates with the previous function but adds its own value to validate (isForSale)
 
 module.exports = {
     isValidProductData,
