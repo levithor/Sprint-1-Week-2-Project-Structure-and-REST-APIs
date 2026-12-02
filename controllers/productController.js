@@ -1,21 +1,101 @@
 const productService = require('../services/productService');
+const createHttpError = require('../utils/httpError');
+const {
+    isValidProductData,
+    isValidProductAvailabilityData
+} = require('../validators/productValidator');
 
 function getAllProducts(req, res) {
     const products = productService.getAllProducts();
     return res.status(200).json(products);
 }
 
-function getProductById(req, res) {
+function getProductById(req, res, next) {
     const id = Number(req.params.id);
     const product = productService.getProductById(id);
     if (!product) {
-        return res.status(404).json({ message: "Product not found."});
-    } else {
-        return res.status(200).json(product);
+        return next(createHttpError(404, 'Product not found.'));
     }
+
+    return res.status(200).json(product);
+}
+
+function createProduct(req, res, next) {
+    const productData = req.body;
+
+    if (!isValidProductData(productData, true)) {
+        return next(createHttpError(400, 'Invalid product data.'));
+    }
+
+    const product = productService.createProduct(productData);
+    if (!product) {
+        return next(createHttpError(409, 'A product with this ID already exists.'));
+    }
+
+    return res.status(201).json(product);
+}
+
+function updateProductById(req, res, next) {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1) {
+        return next(createHttpError(400, 'Invalid product ID.'));
+    }
+
+    const updates = req.body;
+    if (!isValidProductData(updates, true)) {
+        return next(createHttpError(400, 'Invalid product update.'));
+    }
+    if (updates.id !== id) {
+        return next(createHttpError(400, 'The product ID in the body must match the ID in the path.'));
+    }
+
+    const product = productService.updateProductById(id, updates);
+    if (!product) {
+        return next(createHttpError(404, 'Product not found.'));
+    }
+
+    return res.status(200).json(product);
+}
+
+function updateProductAvailability(req, res, next) {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1) {
+        return next(createHttpError(400, 'Invalid product ID.'));
+    }
+
+    const body = req.body;
+    if (!isValidProductAvailabilityData(body)) {
+        return next(createHttpError(400, 'Invalid product availability update.'));
+    }
+
+    const product = productService.setProductAvailability(id, body.isForSale);
+    if (!product) {
+        return next(createHttpError(404, 'Product not found.'));
+    }
+
+    return res.status(200).json(product);
+}
+
+// Learn this
+function deleteProductById(req, res, next) {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1) {
+        return next(createHttpError(400, 'Invalid product ID.'));
+    }
+
+    const deleted = productService.deleteProductById(id);
+    if (!deleted) {
+        return next(createHttpError(404, 'Product not found.'));
+    }
+
+    return res.status(204).end();
 }
 
 module.exports = {
     getAllProducts,
-    getProductById
+    getProductById,
+    createProduct,
+    updateProductById,
+    updateProductAvailability,
+    deleteProductById
 };

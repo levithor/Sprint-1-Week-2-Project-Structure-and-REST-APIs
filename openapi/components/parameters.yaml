@@ -1,0 +1,9 @@
+ResourceId:
+  name: id
+  in: path
+  required: true
+  description: ID of the resource
+  schema:
+    type: integer
+    minimum: 1
+    example: 1

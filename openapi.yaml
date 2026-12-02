@@ -9,121 +9,54 @@ servers:
   - url: http://localhost:3000/api
     description: Local development server
 
+# Specify tags ahead of time
+tags:
+  - name: Products
+  - name: Categories
+  - name: Sales
+
+# Specifies file locations for paths
 paths:
   /products:
-    get:
-      tags:
-        - /products
-      summary: Retrieve all products
-      responses:
-        '200': 
-          description: Products retrieved successfully
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Product'
-
+    $ref: './openapi/paths/products.yaml#/collection'
   /products/{id}:
-    get:
-      tags:
-       - Products
-      summary: Retrieve a singular products
-      description: Returns a single product matching the relevant id
-      parameters:
-      - name: id
-        in: path
-        required: true
-        description: Unique identifier
-        schema:
-          type: integer
-          example: 1
-      responses:
-        '200':
-          description: Product retrieved successfully
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Product'
-        '404':
-          description: Product does not exist
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                    example: Product not found
-
+    $ref: './openapi/paths/products.yaml#/byId'
+  /products/{id}/availability:
+    $ref: './openapi/paths/products.yaml#/availability'
   /categories:
-    get:
-      tags:
-        - /categories
-      summary: Retrieve all categories
-      responses:
-        '200':
-          description: Categories retrieved successfully
-          content:
-            application/json:
-              schema:
-                type: array
-                items: 
-                  $ref: '#/components/schemas/Category'
-
+    $ref: './openapi/paths/categories.yaml#/collection'
+  /categories/{id}:
+    $ref: './openapi/paths/categories.yaml#/byId'
   /sales:
-    get:
-      tags:
-        - /sales
-      summary: Retrieve all sales
-      responses: 
-        '200':
-          description: Sales retrieved successfully
-          content: 
-            application/json:
-              schema:
-                type: array
-                items: 
-                  $ref: '#/components/schemas/Sale'
+    $ref: './openapi/paths/sales.yaml#/collection'
+  /sales/{id}:
+    $ref: './openapi/paths/sales.yaml#/byId'
 
+# Specifies file locations for componenets
 components:
+  parameters:
+    ResourceId:
+      $ref: './openapi/components/parameters.yaml#/ResourceId'
   schemas:
+    ErrorResponse:
+      $ref: './openapi/components/schemas.yaml#/ErrorResponse'
     Product:
-      type: object
-      properties:
-        id:
-          type: integer
-          example: 1
-        name: 
-          type: string
-          example: Product name
-        price: 
-          type: number
-          example: 22
-        stock:
-          type: integer
-          example: 5
-        categoryId: 
-          type: integer
-          example: 1
+      $ref: './openapi/components/schemas.yaml#/Product'
+    ProductInput:
+      $ref: './openapi/components/schemas.yaml#/ProductInput'
+    ProductPatch:
+      $ref: './openapi/components/schemas.yaml#/ProductPatch'
+    ProductAvailabilityUpdate:
+      $ref: './openapi/components/schemas.yaml#/ProductAvailabilityUpdate'
     Category:
-      type: object
-      properties:
-        id:
-          type: integer
-          example: 1
-        name:
-          type: string
-          example: Category name
+      $ref: './openapi/components/schemas.yaml#/Category'
+    CategoryInput:
+      $ref: './openapi/components/schemas.yaml#/CategoryInput'
+    CategoryPatch:
+      $ref: './openapi/components/schemas.yaml#/CategoryPatch'
     Sale:
-      type: object
-      properties:
-        id: 
-          type: integer
-          example: 1
-        name: 
-          type: string
-          example: Sale name
+      $ref: './openapi/components/schemas.yaml#/Sale'
+    SaleInput:
+      $ref: './openapi/components/schemas.yaml#/SaleInput'
+    SalePatch:
+      $ref: './openapi/components/schemas.yaml#/SalePatch'

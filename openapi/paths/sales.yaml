@@ -1,0 +1,124 @@
+collection:
+  get:
+    tags:
+      - Sales
+    summary: Retrieve all sales
+    responses:
+      '200':
+        description: Sales retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/schemas.yaml#/Sale'
+  post:
+    tags:
+      - Sales
+    summary: Create a sale
+    operationId: createSale
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas.yaml#/SaleInput'
+          example:
+            name: Shoe sale
+    responses:
+      '201':
+        description: Sale created successfully
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/Sale'
+      '400':
+        description: Invalid sale data
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+
+byId:
+  get:
+    tags:
+      - Sales
+    summary: Retrieve a sale by ID
+    operationId: getSaleById
+    parameters:
+      - $ref: '../components/parameters.yaml#/ResourceId'
+    responses:
+      '200':
+        description: Sale retrieved successfully
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/Sale'
+      '400':
+        description: Invalid sale ID
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '404':
+        description: Sale not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+  patch:
+    tags:
+      - Sales
+    summary: Update a sale
+    operationId: updateSaleById
+    parameters:
+      - $ref: '../components/parameters.yaml#/ResourceId'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas.yaml#/SalePatch'
+          example:
+            name: End-of-season sale
+    responses:
+      '200':
+        description: Sale updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/Sale'
+      '400':
+        description: Invalid sale ID or update data
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '404':
+        description: Sale not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+  delete:
+    tags:
+      - Sales
+    summary: Delete a sale
+    operationId: deleteSaleById
+    parameters:
+      - $ref: '../components/parameters.yaml#/ResourceId'
+    responses:
+      '204':
+        description: Sale deleted successfully
+      '400':
+        description: Invalid sale ID
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '404':
+        description: Sale not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'

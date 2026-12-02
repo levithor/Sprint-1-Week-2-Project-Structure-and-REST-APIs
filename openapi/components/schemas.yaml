@@ -1,0 +1,207 @@
+ErrorResponse:
+  type: object
+  required:
+    - message
+  properties:
+    message:
+      type: string
+      example: Resource not found.
+  additionalProperties: false
+
+Product:
+  type: object
+  required:
+    - id
+    - name
+    - price
+    - stock
+    - categoryId
+    - isForSale
+  properties:
+    id:
+      type: integer
+      minimum: 1
+      description: Product code; must be unique.
+      example: 1
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: Laptop
+    price:
+      type: number
+      minimum: 0
+      example: 25000
+    stock:
+      type: integer
+      minimum: 0
+      example: 10
+    categoryId:
+      type: integer
+      minimum: 1
+      example: 1
+    isForSale:
+      type: boolean
+      example: true
+  additionalProperties: false
+ProductInput:
+  type: object
+  required:
+    - id
+    - name
+    - price
+    - stock
+    - categoryId
+  properties:
+    id:
+      type: integer
+      minimum: 1
+      description: Unique product code.
+      example: 4
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: Laptop
+    price:
+      type: number
+      minimum: 0
+      example: 25000
+    stock:
+      type: integer
+      minimum: 0
+      example: 10
+    categoryId:
+      type: integer
+      minimum: 1
+      example: 1
+    isForSale:
+      type: boolean
+      description: Defaults to true when omitted during product creation.
+      example: true
+  additionalProperties: false
+ProductPatch:
+  type: object
+  description: All product fields are required. The ID must match the ID in the path and cannot be changed.
+  required:
+    - id
+    - name
+    - price
+    - stock
+    - categoryId
+  properties:
+    id:
+      type: integer
+      minimum: 1
+      description: Must match the product code in the path.
+      example: 1
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: Laptop
+    price:
+      type: number
+      minimum: 0
+      example: 26000
+    stock:
+      type: integer
+      minimum: 0
+      example: 8
+    categoryId:
+      type: integer
+      minimum: 1
+      example: 1
+    isForSale:
+      type: boolean
+      description: Optional for full-product updates; unchanged when omitted.
+      example: true
+  additionalProperties: false
+ProductAvailabilityUpdate:
+  type: object
+  required:
+    - isForSale
+  properties:
+    isForSale:
+      type: boolean
+      description: Set true to enable the product for sale, or false to disable it.
+      example: false
+  additionalProperties: false
+
+Category:
+  type: object
+  required:
+    - id
+    - name
+  properties:
+    id:
+      type: integer
+      minimum: 1
+      example: 1
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: Shoes
+  additionalProperties: false
+CategoryInput:
+  type: object
+  required:
+    - name
+  properties:
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: Shoes
+  additionalProperties: false
+CategoryPatch:
+  type: object
+  description: Rename a category; ID is supplied in the path.
+  minProperties: 1
+  properties:
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: Footwear
+  additionalProperties: false
+
+Sale:
+  type: object
+  required:
+    - id
+    - name
+  properties:
+    id:
+      type: integer
+      minimum: 1
+      example: 1
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: Shoe sale
+  additionalProperties: false
+SaleInput:
+  type: object
+  required:
+    - name
+  properties:
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: Shoe sale
+  additionalProperties: false
+SalePatch:
+  type: object
+  description: Rename a sale; ID is supplied in the path.
+  minProperties: 1
+  properties:
+    name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+      example: End-of-season sale
+  additionalProperties: false

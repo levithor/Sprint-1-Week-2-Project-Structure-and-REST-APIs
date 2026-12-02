@@ -1,0 +1,168 @@
+collection:
+  get:
+    tags:
+      - Products
+    summary: Retrieve all products
+    responses:
+      '200':
+        description: Products retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/schemas.yaml#/Product'
+  post:
+    tags:
+      - Products
+    summary: Create a new product
+    operationId: createProduct
+    requestBody:
+      description: New product to be added
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas.yaml#/ProductInput'
+          example:
+            id: 4
+            name: Product name
+            price: 1000
+            stock: 5
+            categoryId: 1
+            isForSale: true
+    responses:
+      '201':
+        description: Product created successfully
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/Product'
+      '400':
+        description: Invalid product data
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '409':
+        description: A product with this code already exists
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+
+byId:
+  get:
+    tags:
+      - Products
+    summary: Retrieve a product by ID
+    parameters:
+      - $ref: '../components/parameters.yaml#/ResourceId'
+    responses:
+      '200':
+        description: Product retrieved successfully
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/Product'
+      '404':
+        description: Product not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+  patch:
+    tags:
+      - Products
+    summary: Update a product
+    parameters:
+      - $ref: '../components/parameters.yaml#/ResourceId'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas.yaml#/ProductPatch'
+          example:
+            id: 1
+            name: Laptop
+            price: 26000
+            stock: 8
+            categoryId: 1
+    responses:
+      '200':
+        description: Product updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/Product'
+      '400':
+        description: Invalid product ID or update data
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '404':
+        description: Product not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+  delete:
+    tags:
+      - Products
+    summary: Delete a product by ID
+    operationId: deleteProductById
+    parameters:
+      - $ref: '../components/parameters.yaml#/ResourceId'
+    responses:
+      '204':
+        description: Product deleted successfully
+      '400':
+        description: Invalid product ID
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '404':
+        description: Product not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+
+availability:
+  patch:
+    tags:
+      - Products
+    summary: Enable or disable a product for sale
+    operationId: updateProductAvailability
+    parameters:
+      - $ref: '../components/parameters.yaml#/ResourceId'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas.yaml#/ProductAvailabilityUpdate'
+          example:
+            isForSale: false
+    responses:
+      '200':
+        description: Product sale availability updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/Product'
+      '400':
+        description: Invalid product ID or availability request
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '404':
+        description: Product not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
