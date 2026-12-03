@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Product Page</title>
+	<style>
+		:root {
+			font-family: Arial, sans-serif;
+			color: #202a35;
+			background: #f4f6f8;
+			font-synthesis: none;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			max-width: 1080px;
+			margin: 0 auto;
+			padding: 24px;
+		}
+
+		header {
+			padding: 20px 24px;
+			border-radius: 12px;
+			background: #183b56;
+			color: white;
+		}
+
+		header h1 {
+			margin: 0;
+			font-size: 1.35rem;
+		}
+
+		section {
+			margin-top: 24px;
+			padding: 20px;
+			border: 1px solid #e0e5e9;
+			border-radius: 12px;
+			background: white;
+		}
+
+		.topnav {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 12px 20px;
+		}
+
+		#product-search {
+			flex: 1 1 240px;
+			padding: 10px 12px;
+		}
+
+		.topnav select {
+			padding: 9px 10px;
+			border: 1px solid #bac5ce;
+			border-radius: 7px;
+			background: white;
+		}
+
+		input,
+		button {
+			font: inherit;
+		}
+
+		button {
+			padding: 9px 12px;
+			border: 0;
+			border-radius: 7px;
+			background: #176b87;
+			color: white;
+			cursor: pointer;
+		}
+
+		button:hover:not(:disabled) {
+			background: #10566d;
+		}
+
+		button:disabled {
+			background: #aab4bc;
+			cursor: not-allowed;
+		}
+
+		input[type="search"],
+		input[type="number"] {
+			border: 1px solid #bac5ce;
+			border-radius: 7px;
+		}
+
+		.product-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+			gap: 14px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.product-card {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			padding: 16px;
+			border: 1px solid #e0e5e9;
+			border-radius: 10px;
+		}
+
+		.product-card h3,
+		.product-card p {
+			margin: 0;
+		}
+
+		.product-card button {
+			margin-top: auto;
+		}
+
+		.pagination {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: 12px;
+			margin-top: 20px;
+		}
+
+		.muted {
+			color: #64727e;
+		}
+
+		#cart-items {
+			padding-left: 20px;
+		}
+
+		.cart-item {
+			margin: 10px 0;
+		}
+
+		.cart-item button {
+			margin-left: 8px;
+			padding: 4px 9px;
+		}
+
+		#payment-amount {
+			width: 160px;
+			padding: 9px 10px;
+		}
+
+		@media (max-width: 520px) {
+			body {
+				padding: 14px;
+			}
+
+			section {
+				padding: 16px;
+			}
+		}
+	</style>
+</head>
+<body>
+    <header>
+        <h1>Current Discount: 10% off cart over ฿500</h1>
+    </header>
+    <section>
+        <div class="topnav">
+            <input id="product-search" type="search" placeholder="Search by name or ID..." aria-label="Search products by name or ID">
+            <label for="category-filter">Category</label>
+            <select id="category-filter">
+                <option value="">All categories</option>
+            </select>
+            <label for="availability-filter">Status</label>
+            <select id="availability-filter">
+                <option value="true">For sale</option>
+                <option value="false">Not for sale</option>
+                <option value="all">All statuses</option>
+            </select>
+            <input type="checkbox" id="in-stock" name="in-stock" value="yes">
+            <label for="in-stock">In Stock</label>
+            <label for="sort-by">Sort by</label>
+            <select id="sort-by">
+                <option value="id">Code</option>
+                <option value="name">Name</option>
+                <option value="price">Price</option>
+                <option value="stock">Stock</option>
+                <option value="categoryId">Category</option>
+            </select>
+            <label for="sort-order">Order</label>
+            <select id="sort-order">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+            </select>
+            <label for="page-size">Per page</label>
+            <select id="page-size">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+        </div>
+        <p id="category-status" role="status" aria-live="polite"></p>
+    </section>
+    <section>
+        <p id="product-status" role="status" aria-live="polite">Loading products...</p>
+        <button id="retry-load" type="button" hidden>Try again</button>
+        <ul class="product-list" id="product-list"></ul>
+        <div class="pagination" aria-label="Product pages">
+            <button id="previous-page" type="button" disabled>Previous</button>
+            <span id="page-status" aria-live="polite">Page 1 of 1</span>
+            <button id="next-page" type="button" disabled>Next</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>Cart (<span id="cart-count">0</span>)</h2>
+        <p id="cart-status" role="status" aria-live="polite"></p>
+        <ul id="cart-items"></ul>
+        <p>Subtotal: <span id="subtotal">฿0.00</span></p>
+        <p>Discount: <span id="discount">฿0.00</span></p>
+        <p><strong>Total: <span id="total-price">฿0.00</span></strong></p>
+    </section>
+
+    <section>
+        <h2>Payment</h2>
+        <label for="payment-amount">Amount paid</label>
+        <input id="payment-amount" type="number" min="0" step="0.01" placeholder="0.00">
+        <button id="calculate-change" type="button">Pay &amp; Calculate Change</button>
+        <p><strong>Change: <span id="change-amount">฿0.00</span></strong></p>
+        <p id="payment-message" role="status" aria-live="polite"></p>
+    </section>
+    <script type="module" src="/src/app.js"></script>
+</body>
+</html>

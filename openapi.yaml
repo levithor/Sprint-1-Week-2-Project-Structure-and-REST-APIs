@@ -14,6 +14,7 @@ tags:
   - name: Products
   - name: Categories
   - name: Sales
+  - name: Cart
 
 # Specifies file locations for paths
 paths:
@@ -31,6 +32,10 @@ paths:
     $ref: './openapi/paths/sales.yaml#/collection'
   /sales/{id}:
     $ref: './openapi/paths/sales.yaml#/byId'
+  /cart/calculate:
+    $ref: './openapi/paths/cart.yaml#/calculate'
+  /cart/checkout:
+    $ref: './openapi/paths/cart.yaml#/checkout'
 
 # Specifies file locations for componenets
 components:
@@ -60,3 +65,11 @@ components:
       $ref: './openapi/components/schemas.yaml#/SaleInput'
     SalePatch:
       $ref: './openapi/components/schemas.yaml#/SalePatch'
+    ProductPage:
+      $ref: './openapi/components/schemas.yaml#/ProductPage'
+    CartCalculationInput:
+      $ref: './openapi/components/schemas.yaml#/CartCalculationInput'
+    CartCheckoutInput:
+      $ref: './openapi/components/schemas.yaml#/CartCheckoutInput'
+    CartCalculationResult:
+      $ref: './openapi/components/schemas.yaml#/CartCalculationResult'

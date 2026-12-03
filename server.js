@@ -5,6 +5,7 @@ const createHttpError = require('./utils/httpError');
 const productRoutes = require('./routes/productRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
 const saleRoutes = require('./routes/saleRoutes');
+const cartRoutes = require('./routes/cartRoutes');
 
 const app = express();
 const PORT = 3000;
@@ -15,6 +16,12 @@ app.use(express.json());
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/sales', saleRoutes);
+app.use('/api/cart', cartRoutes);
+
+app.get('/', (req, res) => {
+    return res.sendFile(path.join(__dirname, 'index.html'));
+});
+app.use('/src', express.static(path.join(__dirname, 'src')));
 
 app.get('/openapi.yaml', (req, res) => {
     return res.sendFile(path.join(__dirname, 'openapi.yaml')); // Define OG file
