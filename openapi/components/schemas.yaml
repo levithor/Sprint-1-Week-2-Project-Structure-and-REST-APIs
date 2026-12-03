@@ -205,3 +205,146 @@ SalePatch:
       pattern: '\S'
       example: End-of-season sale
   additionalProperties: false
+
+ProductPage:
+  type: object
+  required:
+    - data
+    - pagination
+  properties:
+    data:
+      type: array
+      items:
+        $ref: '#/Product'
+    pagination:
+      type: object
+      required:
+        - page
+        - limit
+        - filteredCount
+        - totalPages
+      properties:
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        filteredCount:
+          type: integer
+          minimum: 0
+        totalPages:
+          type: integer
+          minimum: 0
+      additionalProperties: false
+  additionalProperties: false
+CartCalculationInput:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      minItems: 1
+      maxItems: 100
+      description: Each productId must appear at most once.
+      items:
+        type: object
+        required:
+          - productId
+          - quantity
+        properties:
+          productId:
+            type: integer
+            minimum: 1
+          quantity:
+            type: integer
+            minimum: 1
+        additionalProperties: false
+  additionalProperties: false
+CartCheckoutInput:
+  type: object
+  required:
+    - items
+    - amountPaid
+  properties:
+    items:
+      type: array
+      minItems: 1
+      maxItems: 100
+      description: Each productId must appear at most once.
+      items:
+        type: object
+        required:
+          - productId
+          - quantity
+        properties:
+          productId:
+            type: integer
+            minimum: 1
+          quantity:
+            type: integer
+            minimum: 1
+        additionalProperties: false
+    amountPaid:
+      type: number
+      minimum: 0
+      description: Amount tendered by the customer.
+  additionalProperties: false
+CartCalculationResult:
+  type: object
+  required:
+    - items
+    - subtotal
+    - discount
+    - total
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+        required:
+          - productId
+          - name
+          - quantity
+          - unitPrice
+          - lineTotal
+          - stock
+        properties:
+          productId:
+            type: integer
+          name:
+            type: string
+          quantity:
+            type: integer
+          unitPrice:
+            type: number
+          lineTotal:
+            type: number
+          stock:
+            type: integer
+        additionalProperties: false
+    subtotal:
+      type: number
+    discount:
+      type: number
+    total:
+      type: number
+    payment:
+      type: object
+      required:
+        - paid
+        - amountPaid
+      properties:
+        paid:
+          type: boolean
+          description: False means the payment was insufficient and no stock was deducted.
+        amountPaid:
+          type: number
+        change:
+          type: number
+        shortfall:
+          type: number
+      additionalProperties: false
+  additionalProperties: false

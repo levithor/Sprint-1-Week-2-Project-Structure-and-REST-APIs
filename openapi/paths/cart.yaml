@@ -1,0 +1,74 @@
+calculate:
+  post:
+    tags:
+      - Cart
+    summary: Validate stock and calculate cart totals
+    operationId: calculateCart
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas.yaml#/CartCalculationInput'
+          example:
+            items:
+              - productId: 1
+                quantity: 1
+              - productId: 2
+                quantity: 2
+    responses:
+      '200':
+        description: Cart validated and calculated using current product prices
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/CartCalculationResult'
+      '400':
+        description: Invalid cart data
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '409':
+        description: Product unavailable or requested quantity exceeds stock
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+
+checkout:
+  post:
+    tags:
+      - Cart
+    summary: Complete payment and deduct purchased product stock
+    operationId: checkoutCart
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas.yaml#/CartCheckoutInput'
+          example:
+            items:
+              - productId: 1
+                quantity: 1
+            amountPaid: 30000
+    responses:
+      '200':
+        description: Payment evaluated; stock is deducted only when payment is sufficient
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/CartCalculationResult'
+      '400':
+        description: Invalid checkout data
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
+      '409':
+        description: Product unavailable or requested quantity exceeds current stock
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'

@@ -4,9 +4,15 @@ const {
     isValidProductData,
     isValidProductAvailabilityData
 } = require('../validators/productValidator');
+const { parseProductQuery } = require('../validators/productQueryValidator');
 
-function getAllProducts(req, res) {
-    const products = productService.getProductsForSale();
+function getAllProducts(req, res, next) {
+    const filters = parseProductQuery(req.query);
+    if (!filters) {
+        return next(createHttpError(400, 'Invalid product query parameters.'));
+    }
+
+    const products = productService.getProductPage(filters);
     return res.status(200).json(products);
 }
 

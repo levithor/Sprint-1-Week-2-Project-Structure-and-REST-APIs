@@ -2,16 +2,69 @@ collection:
   get:
     tags:
       - Products
-    summary: Retrieve products available for sale
+    summary: Search, filter, sort, and paginate products
+    parameters:
+      - in: query
+        name: q
+        description: Case-insensitive search by product name or ID.
+        schema:
+          type: string
+          maxLength: 200
+      - in: query
+        name: categoryId
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: isForSale
+        description: Use all to include both active and inactive products.
+        schema:
+          type: string
+          enum: ['true', 'false', 'all']
+          default: 'true'
+      - in: query
+        name: inStock
+        schema:
+          type: string
+          enum: ['true', 'false']
+      - in: query
+        name: sortBy
+        schema:
+          type: string
+          enum: [id, name, price, stock, categoryId]
+          default: id
+      - in: query
+        name: sortOrder
+        schema:
+          type: string
+          enum: [asc, desc]
+          default: asc
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
     responses:
       '200':
-        description: Products available for sale retrieved successfully
+        description: Filtered product page retrieved successfully
         content:
           application/json:
             schema:
-              type: array
-              items:
-                $ref: '../components/schemas.yaml#/Product'
+              $ref: '../components/schemas.yaml#/ProductPage'
+      '400':
+        description: Invalid query parameter
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas.yaml#/ErrorResponse'
   post:
     tags:
       - Products
