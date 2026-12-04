@@ -3,50 +3,67 @@ collection:
     tags:
       - Products
     summary: Search, filter, sort, and paginate products
+    description: >-
+      Example request: /api/products?q=desk&categoryId=2&isForSale=true&inStock=true&sortBy=price&sortOrder=asc&page=1&limit=10.
+      The response includes the matching products for the requested page and pagination metadata for the full filtered result set.
     parameters:
       - in: query
         name: q
         description: Case-insensitive search by product name or ID.
+        example: desk
         schema:
           type: string
           maxLength: 200
       - in: query
         name: categoryId
+        description: Restrict results to products assigned to this category ID.
+        example: 2
         schema:
           type: integer
           minimum: 1
       - in: query
         name: isForSale
         description: Use all to include both active and inactive products.
+        example: 'true'
         schema:
           type: string
           enum: ['true', 'false', 'all']
           default: 'true'
       - in: query
         name: inStock
+        description: When true, only return products with stock greater than zero; false returns out-of-stock products.
+        example: 'true'
         schema:
           type: string
           enum: ['true', 'false']
       - in: query
         name: sortBy
+        description: Field used to order the filtered products.
+        example: price
         schema:
           type: string
           enum: [id, name, price, stock, categoryId]
           default: id
       - in: query
         name: sortOrder
+        description: Sort direction for the selected field.
+        example: asc
         schema:
           type: string
           enum: [asc, desc]
           default: asc
       - in: query
         name: page
+        description: One-based page number to return.
+        example: 1
         schema:
           type: integer
           minimum: 1
           default: 1
       - in: query
         name: limit
+        description: Maximum number of products to return per page (1–100).
+        example: 10
         schema:
           type: integer
           minimum: 1
